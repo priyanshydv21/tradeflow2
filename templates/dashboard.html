@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradeFlow — Indian Equity Terminal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#090D16',
+            gain: '#10B981',
+            loss: '#F43F5E',
+            warn: '#F59E0B',
+            accent: '#22D3EE',
+            slate: { 400: '#7A869A', 500: '#66718A', 600: '#4A556C' }
+          },
+          fontFamily: {
+            sans: ['Bricolage Grotesque', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="/static/css/custom.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.1.0/dist/lightweight-charts.standalone.production.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-[#090D16] text-slate-200 font-sans antialiased"
+      x-data="{
+        modalOpen: false, rebalanceOpen: false, manageOpen: false, detailOpen: false,
+        get anyOpen() { return this.modalOpen || this.rebalanceOpen || this.manageOpen || this.detailOpen; },
+        closeAll() { this.modalOpen = this.rebalanceOpen = this.manageOpen = this.detailOpen = false; },
+        open(name) { this.closeAll(); this[name + 'Open'] = true; }
+      }"
+      x-init="
+        $watch('manageOpen', v => v && window.TF && TF.loadTransactions());
+        $watch('rebalanceOpen', v => v && window.TF && TF.buildRebalance());
+        $watch('modalOpen', v => v && window.TF && TF.prepareTradeForm());
+      "
+      @keydown.escape.window="closeAll()"
+      @tf-open.window="open($event.detail)"
+      @tf-close.window="closeAll()">
+
+  <div id="loadbar" class="loadbar" aria-hidden="true"></div>
+
+  <!-- Ticker -->
+  <div class="ticker" role="marquee" aria-label="Index and holding prices">
+    <div id="marquee" class="marquee"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="mx-auto max-w-[1180px] px-5 sm:px-8 pt-6 flex flex-wrap items-center justify-between gap-y-3 gap-x-6">
+    <div class="flex items-baseline gap-5 flex-wrap">
+      <a href="/" class="wordmark grad-text">TradeFlow</a>
+      <span id="marketBadge" class="market-badge" data-open="false">
+        <i class="pulse-dot"></i>
+        <span id="marketLabel" class="lbl">Market closed</span>
+        <span id="marketDetail">Showing last close</span>
+      </span>
+    </div>
+    <nav class="flex items-center gap-1" aria-label="Actions">
+      <span class="text-slate-500 text-[12.5px] mr-3 hidden sm:inline">Updated <span id="lastUpdated" class="mono">—</span></span>
+      <button class="nav-btn" onclick="TF.refreshAll()">Refresh</button>
+      <button class="nav-btn" @click="open('manage')">Manage</button>
+      <button class="nav-btn" @click="open('rebalance')">Rebalance</button>
+      <button class="btn-primary ml-2" @click="open('modal')">Add trade</button>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-[1180px] px-5 sm:px-8">
+
+    <!-- Hero -->
+    <section class="pt-14 pb-10">
+      <p class="text-slate-400 text-[15px]">Your portfolio is worth</p>
+      <h1 id="kpi-networth" class="hero-num" aria-live="polite">₹0</h1>
+
+      <p id="heroSentence" class="hero-sentence">
+        Today <span id="kpi-daygain" class="mono">—</span>.
+        Overall <span id="kpi-pnl" class="mono">—</span> on <span id="kpi-invested" class="mono">—</span> invested.
+      </p>
+      <div id="heroEmpty" class="empty hidden">
+        <p><b>Nothing here yet.</b> Add your first trade and the dashboard fills in: value, risk, and how you are doing against NIFTY 50.</p>
+        <button class="btn-primary mt-4" @click="open('modal')">Add trade</button>
+      </div>
+    </section>
+
+    <!-- Performance -->
+    <section class="py-7 border-t hair">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="h2">Portfolio against NIFTY 50</h2>
+          <p id="chartReadout" class="readout mono">&nbsp;</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <span id="alphaChip" class="chip text-slate-400">Alpha —</span>
+          <div id="periodTabs" class="tabs" role="tablist" aria-label="Time range">
+            <button role="tab" data-period="1M" aria-selected="false">1M</button>
+            <button role="tab" data-period="3M" aria-selected="false">3M</button>
+            <button role="tab" data-period="6M" aria-selected="false">6M</button>
+            <button role="tab" data-period="1Y" aria-selected="true">1Y</button>
+            <button role="tab" data-period="MAX" aria-selected="false">MAX</button>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <div id="areaChart" class="h-80 w-full"></div>
+        <p id="areaEmpty" class="chart-empty empty hidden"></p>
+      </div>
+      <p class="sub mt-3">Both lines start at 100. The portfolio line assumes you held today's shares for the whole period.</p>
+    </section>
+
+    <!-- Vitals -->
+    <section class="vitals" aria-label="Risk and return">
+      <div class="vital">
+        <div class="ring-wrap">
+          <div id="ring" class="ring"></div>
+          <span id="kpi-sharpe" class="ring-num">0.00</span>
+        </div>
+        <div>
+          <div class="text-[14px] font-semibold">Sharpe ratio</div>
+          <div class="cap">Return per unit of risk, measured against a 6.5% risk-free rate.</div>
+        </div>
+      </div>
+      <div class="vital">
+        <div>
+          <div id="kpi-vol" class="big">0%</div>
+          <div class="cap">Volatility: how far the portfolio typically swings in a year.</div>
+        </div>
+      </div>
+      <div class="vital">
+        <div>
+          <div id="kpi-xirr" class="big">0%</div>
+          <div class="cap">XIRR: your yearly return, weighing when each rupee went in.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heat map + risk shape -->
+    <section class="py-10 grid grid-cols-1 lg:grid-cols-5 gap-x-12 gap-y-10">
+      <div class="lg:col-span-3">
+        <div class="flex items-end justify-between gap-4 mb-4">
+          <div>
+            <h2 class="h2">Where the money sits</h2>
+            <p class="sub">Tile size is current value. Colour is today's move.</p>
+          </div>
+          <div class="scale"><span>−3%</span><i></i><span>+3%</span></div>
+        </div>
+        <div class="relative">
+          <div id="treemap" class="h-80 w-full"></div>
+          <p id="treemapEmpty" class="chart-empty empty hidden">Holdings appear here as soon as you add a trade.</p>
+        </div>
+      </div>
+      <div class="lg:col-span-2">
+        <h2 class="h2">Risk shape</h2>
+        <p id="riskNote" class="sub">Six scores out of 100. A bigger shape is a healthier portfolio.</p>
+        <div class="relative">
+          <div id="radar" class="h-64 w-full"></div>
+          <p id="radarEmpty" class="chart-empty empty hidden">Scores appear once you hold something.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Holdings -->
+    <section class="py-8 border-t hair">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-4">
+        <h2 class="h2">Holdings <span id="holdingsCount" class="text-slate-500 font-normal ml-1"></span></h2>
+        <div class="w-60">
+          <label for="holdingsSearch" class="sr-only">Search holdings</label>
+          <input id="holdingsSearch" type="search" class="field" placeholder="Search holdings" autocomplete="off">
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table id="holdingsTable" class="ledger">
+          <thead>
+            <tr>
+              <th data-key="symbol">Symbol</th>
+              <th data-key="name">Name</th>
+              <th data-key="quantity">Qty</th>
+              <th data-key="avg_price">Avg ₹</th>
+              <th data-key="cmp">CMP ₹</th>
+              <th data-key="invested">Invested ₹</th>
+              <th data-key="current_value">Current ₹</th>
+              <th data-key="unrealized_pnl">P&amp;L ₹</th>
+              <th data-key="unrealized_pnl_pct">P&amp;L %</th>
+              <th data-key="weight_pct">Weight %</th>
+              <th class="nosort">30 days</th>
+              <th class="nosort"><span class="sr-only">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="holdingsBody"></tbody>
+        </table>
+      </div>
+      <p id="holdingsEmpty" class="empty hidden"></p>
+    </section>
+
+    <!-- Watchlist -->
+    <section class="py-8 border-t hair">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-2">
+        <div>
+          <h2 class="h2">Watchlist</h2>
+          <p class="sub">The target is the price at or below which you would consider buying.</p>
+        </div>
+      </div>
+      <div id="watchlist"></div>
+      <form id="watchForm" class="grid grid-cols-1 sm:grid-cols-[1fr_160px_auto] gap-5 items-end mt-6" autocomplete="off">
+        <div class="relative">
+          <label for="wl-symbol" class="lbl-sm">Add a stock</label>
+          <input id="wl-symbol" name="symbol" class="field" placeholder="Name or symbol" required>
+          <ul id="wl-suggest" class="suggest glass hidden" role="listbox"></ul>
+        </div>
+        <div>
+          <label for="wl-target" class="lbl-sm">Target ₹</label>
+          <input id="wl-target" name="target_price" type="number" min="0" step="0.05" class="field mono" placeholder="Optional">
+        </div>
+        <button type="submit" class="btn-quiet">Add to watchlist</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="mx-auto max-w-[1180px] px-5 sm:px-8 py-10 mt-6 border-t hair text-[12.5px] text-slate-500 flex flex-wrap justify-between gap-2">
+    <span>TradeFlow · Data via Yahoo Finance · Prices delayed · Not investment advice</span>
+    <span>Last refresh <span id="footerUpdated" class="mono">—</span></span>
+  </footer>
+
+  <!-- Scrim -->
+  <div x-show="anyOpen" x-cloak class="scrim" @click="closeAll()"
+       x-transition:enter="transition duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+       x-transition:leave="transition duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"></div>
+
+  <!-- Add trade -->
+  <aside x-show="modalOpen" x-cloak class="drawer glass" role="dialog" aria-modal="true" aria-labelledby="tradeTitle"
+         x-transition:enter="transition duration-200 ease-out" x-transition:enter-start="translate-x-8 opacity-0" x-transition:enter-end="translate-x-0 opacity-100"
+         x-transition:leave="transition duration-150 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+    <button class="close" @click="closeAll()" aria-label="Close">Close</button>
+    <h3 id="tradeTitle">Add trade</h3>
+    <p class="sub mt-1 mb-7">Record a buy or sell. Your holdings and returns update straight away.</p>
+
+    <form id="tradeForm" autocomplete="off" class="space-y-6">
+      <div class="relative">
+        <label for="tx-symbol" class="lbl-sm">Stock</label>
+        <input id="tx-symbol" name="symbol" class="field" placeholder="Search by name or symbol" required>
+        <ul id="tx-suggest" class="suggest glass hidden" role="listbox"></ul>
+      </div>
+      <div class="grid grid-cols-2 gap-6 items-end">
+        <div>
+          <label for="tx-exchange" class="lbl-sm">Exchange</label>
+          <select id="tx-exchange" name="exchange" class="field">
+            <option value="NSE">NSE</option>
+            <option value="BSE">BSE</option>
+          </select>
+        </div>
+        <div>
+          <span class="lbl-sm">Action</span>
+          <div class="seg" role="radiogroup" aria-label="Buy or sell">
+            <label><input type="radio" name="action" value="BUY" checked><span>Buy</span></label>
+            <label><input type="radio" name="action" value="SELL"><span>Sell</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-6">
+        <div>
+          <label for="tx-qty" class="lbl-sm">Quantity</label>
+          <input id="tx-qty" name="quantity" type="number" min="0" step="any" class="field mono" required>
+        </div>
+        <div>
+          <label for="tx-price" class="lbl-sm">Price per share ₹</label>
+          <input id="tx-price" name="price" type="number" min="0" step="0.01" class="field mono" required>
+        </div>
+      </div>
+      <p id="tx-hint" class="sub mono min-h-[1.4em]"></p>
+      <div>
+        <label for="tx-date" class="lbl-sm">Trade date</label>
+        <input id="tx-date" name="trade_date" type="date" class="field mono" required>
+      </div>
+      <div>
+        <label for="tx-notes" class="lbl-sm">Notes</label>
+        <input id="tx-notes" name="notes" class="field" placeholder="Optional">
+      </div>
+      <button type="submit" class="btn-primary w-full !py-3">Save trade</button>
+    </form>
+  </aside>
+
+  <!-- Rebalance -->
+  <aside x-show="rebalanceOpen" x-cloak class="drawer glass" role="dialog" aria-modal="true" aria-labelledby="rbTitle"
+         x-transition:enter="transition duration-200 ease-out" x-transition:enter-start="translate-x-8 opacity-0" x-transition:enter-end="translate-x-0 opacity-100"
+         x-transition:leave="transition duration-150 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+    <button class="close" @click="closeAll()" aria-label="Close">Close</button>
+    <h3 id="rbTitle">Rebalance</h3>
+    <p class="sub mt-1 mb-4">Drag each stock to the weight you want. This only shows what would change. No trade is placed.</p>
+    <div id="rebalanceRows"></div>
+    <div class="flex items-center justify-between mt-4">
+      <span id="rbTotal" class="mono text-[13px]">—</span>
+      <button id="rbReset" type="button" class="nav-btn">Reset</button>
+    </div>
+    <button id="rbRun" type="button" class="btn-primary w-full mt-4 !py-3">Simulate</button>
+    <div id="rebalanceResult" class="mt-6"></div>
+  </aside>
+
+  <!-- Manage -->
+  <aside x-show="manageOpen" x-cloak class="drawer glass" role="dialog" aria-modal="true" aria-labelledby="mgTitle"
+         x-transition:enter="transition duration-200 ease-out" x-transition:enter-start="translate-x-8 opacity-0" x-transition:enter-end="translate-x-0 opacity-100"
+         x-transition:leave="transition duration-150 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+    <button class="close" @click="closeAll()" aria-label="Close">Close</button>
+    <h3 id="mgTitle">Manage trades</h3>
+    <p class="sub mt-1 mb-4">Every trade you have recorded, newest first.</p>
+    <div id="manageList"></div>
+  </aside>
+
+  <!-- Stock detail -->
+  <aside x-show="detailOpen" x-cloak class="drawer glass wide" role="dialog" aria-modal="true" aria-labelledby="detailTitle"
+         x-transition:enter="transition duration-200 ease-out" x-transition:enter-start="translate-x-8 opacity-0" x-transition:enter-end="translate-x-0 opacity-100"
+         x-transition:leave="transition duration-150 ease-in" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+    <button class="close" @click="closeAll()" aria-label="Close">Close</button>
+    <h3 id="detailTitle">—</h3>
+    <p id="detailSub" class="sub mt-1">—</p>
+    <div class="flex items-center justify-between mt-6 mb-3">
+      <div id="detailStats" class="flex flex-wrap gap-x-8 gap-y-2 text-[13px]"></div>
+      <div id="detailTabs" class="tabs" role="tablist" aria-label="Chart range">
+        <button role="tab" data-p="3mo" aria-selected="false">3M</button>
+        <button role="tab" data-p="6mo" aria-selected="true">6M</button>
+        <button role="tab" data-p="1y" aria-selected="false">1Y</button>
+      </div>
+    </div>
+    <div id="candleChart" class="h-[380px] w-full"></div>
+  </aside>
+
+  <script>
+    window.BOOTSTRAP = {
+      market_state: {{ market_state | tojson }},
+      indices: {{ indices | tojson }}
+    };
+  </script>
+  <script src="/static/js/charts.js" defer></script>
+</body>
+</html>

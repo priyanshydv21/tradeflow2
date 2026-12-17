@@ -1,0 +1,872 @@
+[
+ {
+  "symbol": "RELIANCE.NS",
+  "name": "Reliance Industries",
+  "exchange": "NSE",
+  "sector": "Energy"
+ },
+ {
+  "symbol": "ONGC.NS",
+  "name": "Oil & Natural Gas Corporation",
+  "exchange": "NSE",
+  "sector": "Energy"
+ },
+ {
+  "symbol": "BPCL.NS",
+  "name": "Bharat Petroleum",
+  "exchange": "NSE",
+  "sector": "Energy"
+ },
+ {
+  "symbol": "IOC.NS",
+  "name": "Indian Oil Corporation",
+  "exchange": "NSE",
+  "sector": "Energy"
+ },
+ {
+  "symbol": "GAIL.NS",
+  "name": "GAIL (India)",
+  "exchange": "NSE",
+  "sector": "Energy"
+ },
+ {
+  "symbol": "OIL.NS",
+  "name": "Oil India",
+  "exchange": "NSE",
+  "sector": "Energy"
+ },
+ {
+  "symbol": "PETRONET.NS",
+  "name": "Petronet LNG",
+  "exchange": "NSE",
+  "sector": "Energy"
+ },
+ {
+  "symbol": "NTPC.NS",
+  "name": "NTPC",
+  "exchange": "NSE",
+  "sector": "Utilities"
+ },
+ {
+  "symbol": "POWERGRID.NS",
+  "name": "Power Grid Corporation of India",
+  "exchange": "NSE",
+  "sector": "Utilities"
+ },
+ {
+  "symbol": "TATAPOWER.NS",
+  "name": "Tata Power",
+  "exchange": "NSE",
+  "sector": "Utilities"
+ },
+ {
+  "symbol": "ADANIGREEN.NS",
+  "name": "Adani Green Energy",
+  "exchange": "NSE",
+  "sector": "Utilities"
+ },
+ {
+  "symbol": "ADANIPOWER.NS",
+  "name": "Adani Power",
+  "exchange": "NSE",
+  "sector": "Utilities"
+ },
+ {
+  "symbol": "NHPC.NS",
+  "name": "NHPC",
+  "exchange": "NSE",
+  "sector": "Utilities"
+ },
+ {
+  "symbol": "TCS.NS",
+  "name": "Tata Consultancy Services",
+  "exchange": "NSE",
+  "sector": "IT"
+ },
+ {
+  "symbol": "INFY.NS",
+  "name": "Infosys",
+  "exchange": "NSE",
+  "sector": "IT"
+ },
+ {
+  "symbol": "HCLTECH.NS",
+  "name": "HCL Technologies",
+  "exchange": "NSE",
+  "sector": "IT"
+ },
+ {
+  "symbol": "WIPRO.NS",
+  "name": "Wipro",
+  "exchange": "NSE",
+  "sector": "IT"
+ },
+ {
+  "symbol": "TECHM.NS",
+  "name": "Tech Mahindra",
+  "exchange": "NSE",
+  "sector": "IT"
+ },
+ {
+  "symbol": "LTIM.NS",
+  "name": "LTIMindtree",
+  "exchange": "NSE",
+  "sector": "IT"
+ },
+ {
+  "symbol": "PERSISTENT.NS",
+  "name": "Persistent Systems",
+  "exchange": "NSE",
+  "sector": "IT"
+ },
+ {
+  "symbol": "COFORGE.NS",
+  "name": "Coforge",
+  "exchange": "NSE",
+  "sector": "IT"
+ },
+ {
+  "symbol": "MPHASIS.NS",
+  "name": "Mphasis",
+  "exchange": "NSE",
+  "sector": "IT"
+ },
+ {
+  "symbol": "KPITTECH.NS",
+  "name": "KPIT Technologies",
+  "exchange": "NSE",
+  "sector": "IT"
+ },
+ {
+  "symbol": "HDFCBANK.NS",
+  "name": "HDFC Bank",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "ICICIBANK.NS",
+  "name": "ICICI Bank",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "SBIN.NS",
+  "name": "State Bank of India",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "KOTAKBANK.NS",
+  "name": "Kotak Mahindra Bank",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "AXISBANK.NS",
+  "name": "Axis Bank",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "INDUSINDBK.NS",
+  "name": "IndusInd Bank",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "BANKBARODA.NS",
+  "name": "Bank of Baroda",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "PNB.NS",
+  "name": "Punjab National Bank",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "CANBK.NS",
+  "name": "Canara Bank",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "IDFCFIRSTB.NS",
+  "name": "IDFC First Bank",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "FEDERALBNK.NS",
+  "name": "Federal Bank",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "AUBANK.NS",
+  "name": "AU Small Finance Bank",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "BAJFINANCE.NS",
+  "name": "Bajaj Finance",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "BAJAJFINSV.NS",
+  "name": "Bajaj Finserv",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "SBILIFE.NS",
+  "name": "SBI Life Insurance",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "HDFCLIFE.NS",
+  "name": "HDFC Life Insurance",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "ICICIPRULI.NS",
+  "name": "ICICI Prudential Life Insurance",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "ICICIGI.NS",
+  "name": "ICICI Lombard General Insurance",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "SHRIRAMFIN.NS",
+  "name": "Shriram Finance",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "JIOFIN.NS",
+  "name": "Jio Financial Services",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "LICI.NS",
+  "name": "Life Insurance Corporation of India",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "CHOLAFIN.NS",
+  "name": "Cholamandalam Investment and Finance",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "MUTHOOTFIN.NS",
+  "name": "Muthoot Finance",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "IRFC.NS",
+  "name": "Indian Railway Finance Corporation",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "PFC.NS",
+  "name": "Power Finance Corporation",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "RECLTD.NS",
+  "name": "REC Limited",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "HDFCAMC.NS",
+  "name": "HDFC Asset Management Company",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "SBICARD.NS",
+  "name": "SBI Cards and Payment Services",
+  "exchange": "NSE",
+  "sector": "Financials"
+ },
+ {
+  "symbol": "SUNPHARMA.NS",
+  "name": "Sun Pharmaceutical Industries",
+  "exchange": "NSE",
+  "sector": "Pharma"
+ },
+ {
+  "symbol": "DIVISLAB.NS",
+  "name": "Divi's Laboratories",
+  "exchange": "NSE",
+  "sector": "Pharma"
+ },
+ {
+  "symbol": "DRREDDY.NS",
+  "name": "Dr. Reddy's Laboratories",
+  "exchange": "NSE",
+  "sector": "Pharma"
+ },
+ {
+  "symbol": "CIPLA.NS",
+  "name": "Cipla",
+  "exchange": "NSE",
+  "sector": "Pharma"
+ },
+ {
+  "symbol": "LUPIN.NS",
+  "name": "Lupin",
+  "exchange": "NSE",
+  "sector": "Pharma"
+ },
+ {
+  "symbol": "TORNTPHARM.NS",
+  "name": "Torrent Pharmaceuticals",
+  "exchange": "NSE",
+  "sector": "Pharma"
+ },
+ {
+  "symbol": "ZYDUSLIFE.NS",
+  "name": "Zydus Lifesciences",
+  "exchange": "NSE",
+  "sector": "Pharma"
+ },
+ {
+  "symbol": "AUROPHARMA.NS",
+  "name": "Aurobindo Pharma",
+  "exchange": "NSE",
+  "sector": "Pharma"
+ },
+ {
+  "symbol": "ALKEM.NS",
+  "name": "Alkem Laboratories",
+  "exchange": "NSE",
+  "sector": "Pharma"
+ },
+ {
+  "symbol": "MANKIND.NS",
+  "name": "Mankind Pharma",
+  "exchange": "NSE",
+  "sector": "Pharma"
+ },
+ {
+  "symbol": "APOLLOHOSP.NS",
+  "name": "Apollo Hospitals",
+  "exchange": "NSE",
+  "sector": "Healthcare"
+ },
+ {
+  "symbol": "MAXHEALTH.NS",
+  "name": "Max Healthcare Institute",
+  "exchange": "NSE",
+  "sector": "Healthcare"
+ },
+ {
+  "symbol": "ITC.NS",
+  "name": "ITC",
+  "exchange": "NSE",
+  "sector": "FMCG"
+ },
+ {
+  "symbol": "HINDUNILVR.NS",
+  "name": "Hindustan Unilever",
+  "exchange": "NSE",
+  "sector": "FMCG"
+ },
+ {
+  "symbol": "NESTLEIND.NS",
+  "name": "Nestle India",
+  "exchange": "NSE",
+  "sector": "FMCG"
+ },
+ {
+  "symbol": "BRITANNIA.NS",
+  "name": "Britannia Industries",
+  "exchange": "NSE",
+  "sector": "FMCG"
+ },
+ {
+  "symbol": "TATACONSUM.NS",
+  "name": "Tata Consumer Products",
+  "exchange": "NSE",
+  "sector": "FMCG"
+ },
+ {
+  "symbol": "DABUR.NS",
+  "name": "Dabur India",
+  "exchange": "NSE",
+  "sector": "FMCG"
+ },
+ {
+  "symbol": "GODREJCP.NS",
+  "name": "Godrej Consumer Products",
+  "exchange": "NSE",
+  "sector": "FMCG"
+ },
+ {
+  "symbol": "MARICO.NS",
+  "name": "Marico",
+  "exchange": "NSE",
+  "sector": "FMCG"
+ },
+ {
+  "symbol": "COLPAL.NS",
+  "name": "Colgate-Palmolive (India)",
+  "exchange": "NSE",
+  "sector": "FMCG"
+ },
+ {
+  "symbol": "VBL.NS",
+  "name": "Varun Beverages",
+  "exchange": "NSE",
+  "sector": "FMCG"
+ },
+ {
+  "symbol": "TATAMOTORS.NS",
+  "name": "Tata Motors",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "MARUTI.NS",
+  "name": "Maruti Suzuki India",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "M&M.NS",
+  "name": "Mahindra & Mahindra",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "EICHERMOT.NS",
+  "name": "Eicher Motors",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "HEROMOTOCO.NS",
+  "name": "Hero MotoCorp",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "BAJAJ-AUTO.NS",
+  "name": "Bajaj Auto",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "TVSMOTOR.NS",
+  "name": "TVS Motor Company",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "ASHOKLEY.NS",
+  "name": "Ashok Leyland",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "BOSCHLTD.NS",
+  "name": "Bosch",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "MOTHERSON.NS",
+  "name": "Samvardhana Motherson International",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "BHARATFORG.NS",
+  "name": "Bharat Forge",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "MRF.NS",
+  "name": "MRF",
+  "exchange": "NSE",
+  "sector": "Auto"
+ },
+ {
+  "symbol": "ZOMATO.NS",
+  "name": "Zomato (Eternal)",
+  "exchange": "NSE",
+  "sector": "Consumer Tech"
+ },
+ {
+  "symbol": "PAYTM.NS",
+  "name": "One 97 Communications (Paytm)",
+  "exchange": "NSE",
+  "sector": "Consumer Tech"
+ },
+ {
+  "symbol": "NYKAA.NS",
+  "name": "FSN E-Commerce Ventures (Nykaa)",
+  "exchange": "NSE",
+  "sector": "Consumer Tech"
+ },
+ {
+  "symbol": "POLICYBZR.NS",
+  "name": "PB Fintech (Policybazaar)",
+  "exchange": "NSE",
+  "sector": "Consumer Tech"
+ },
+ {
+  "symbol": "NAUKRI.NS",
+  "name": "Info Edge (India)",
+  "exchange": "NSE",
+  "sector": "Consumer Tech"
+ },
+ {
+  "symbol": "SWIGGY.NS",
+  "name": "Swiggy",
+  "exchange": "NSE",
+  "sector": "Consumer Tech"
+ },
+ {
+  "symbol": "DELHIVERY.NS",
+  "name": "Delhivery",
+  "exchange": "NSE",
+  "sector": "Consumer Tech"
+ },
+ {
+  "symbol": "LT.NS",
+  "name": "Larsen & Toubro",
+  "exchange": "NSE",
+  "sector": "Industrials"
+ },
+ {
+  "symbol": "SIEMENS.NS",
+  "name": "Siemens",
+  "exchange": "NSE",
+  "sector": "Industrials"
+ },
+ {
+  "symbol": "ABB.NS",
+  "name": "ABB India",
+  "exchange": "NSE",
+  "sector": "Industrials"
+ },
+ {
+  "symbol": "HAVELLS.NS",
+  "name": "Havells India",
+  "exchange": "NSE",
+  "sector": "Industrials"
+ },
+ {
+  "symbol": "ADANIENT.NS",
+  "name": "Adani Enterprises",
+  "exchange": "NSE",
+  "sector": "Industrials"
+ },
+ {
+  "symbol": "BHEL.NS",
+  "name": "Bharat Heavy Electricals",
+  "exchange": "NSE",
+  "sector": "Industrials"
+ },
+ {
+  "symbol": "POLYCAB.NS",
+  "name": "Polycab India",
+  "exchange": "NSE",
+  "sector": "Industrials"
+ },
+ {
+  "symbol": "CGPOWER.NS",
+  "name": "CG Power and Industrial Solutions",
+  "exchange": "NSE",
+  "sector": "Industrials"
+ },
+ {
+  "symbol": "CUMMINSIND.NS",
+  "name": "Cummins India",
+  "exchange": "NSE",
+  "sector": "Industrials"
+ },
+ {
+  "symbol": "DIXON.NS",
+  "name": "Dixon Technologies (India)",
+  "exchange": "NSE",
+  "sector": "Industrials"
+ },
+ {
+  "symbol": "INDIGO.NS",
+  "name": "InterGlobe Aviation (IndiGo)",
+  "exchange": "NSE",
+  "sector": "Industrials"
+ },
+ {
+  "symbol": "BEL.NS",
+  "name": "Bharat Electronics",
+  "exchange": "NSE",
+  "sector": "Defence"
+ },
+ {
+  "symbol": "HAL.NS",
+  "name": "Hindustan Aeronautics",
+  "exchange": "NSE",
+  "sector": "Defence"
+ },
+ {
+  "symbol": "MAZDOCK.NS",
+  "name": "Mazagon Dock Shipbuilders",
+  "exchange": "NSE",
+  "sector": "Defence"
+ },
+ {
+  "symbol": "RVNL.NS",
+  "name": "Rail Vikas Nigam",
+  "exchange": "NSE",
+  "sector": "Infrastructure"
+ },
+ {
+  "symbol": "ADANIPORTS.NS",
+  "name": "Adani Ports and SEZ",
+  "exchange": "NSE",
+  "sector": "Infrastructure"
+ },
+ {
+  "symbol": "CONCOR.NS",
+  "name": "Container Corporation of India",
+  "exchange": "NSE",
+  "sector": "Infrastructure"
+ },
+ {
+  "symbol": "IRCTC.NS",
+  "name": "Indian Railway Catering and Tourism Corporation",
+  "exchange": "NSE",
+  "sector": "Infrastructure"
+ },
+ {
+  "symbol": "BHARTIARTL.NS",
+  "name": "Bharti Airtel",
+  "exchange": "NSE",
+  "sector": "Telecom"
+ },
+ {
+  "symbol": "IDEA.NS",
+  "name": "Vodafone Idea",
+  "exchange": "NSE",
+  "sector": "Telecom"
+ },
+ {
+  "symbol": "INDUSTOWER.NS",
+  "name": "Indus Towers",
+  "exchange": "NSE",
+  "sector": "Telecom"
+ },
+ {
+  "symbol": "TITAN.NS",
+  "name": "Titan Company",
+  "exchange": "NSE",
+  "sector": "Consumer Discretionary"
+ },
+ {
+  "symbol": "ASIANPAINT.NS",
+  "name": "Asian Paints",
+  "exchange": "NSE",
+  "sector": "Consumer Discretionary"
+ },
+ {
+  "symbol": "DMART.NS",
+  "name": "Avenue Supermarts (DMart)",
+  "exchange": "NSE",
+  "sector": "Consumer Discretionary"
+ },
+ {
+  "symbol": "TRENT.NS",
+  "name": "Trent",
+  "exchange": "NSE",
+  "sector": "Consumer Discretionary"
+ },
+ {
+  "symbol": "PAGEIND.NS",
+  "name": "Page Industries",
+  "exchange": "NSE",
+  "sector": "Consumer Discretionary"
+ },
+ {
+  "symbol": "BERGEPAINT.NS",
+  "name": "Berger Paints India",
+  "exchange": "NSE",
+  "sector": "Consumer Discretionary"
+ },
+ {
+  "symbol": "JUBLFOOD.NS",
+  "name": "Jubilant FoodWorks",
+  "exchange": "NSE",
+  "sector": "Consumer Discretionary"
+ },
+ {
+  "symbol": "VOLTAS.NS",
+  "name": "Voltas",
+  "exchange": "NSE",
+  "sector": "Consumer Discretionary"
+ },
+ {
+  "symbol": "KALYANKJIL.NS",
+  "name": "Kalyan Jewellers India",
+  "exchange": "NSE",
+  "sector": "Consumer Discretionary"
+ },
+ {
+  "symbol": "TATASTEEL.NS",
+  "name": "Tata Steel",
+  "exchange": "NSE",
+  "sector": "Metals"
+ },
+ {
+  "symbol": "JSWSTEEL.NS",
+  "name": "JSW Steel",
+  "exchange": "NSE",
+  "sector": "Metals"
+ },
+ {
+  "symbol": "HINDALCO.NS",
+  "name": "Hindalco Industries",
+  "exchange": "NSE",
+  "sector": "Metals"
+ },
+ {
+  "symbol": "VEDL.NS",
+  "name": "Vedanta",
+  "exchange": "NSE",
+  "sector": "Metals"
+ },
+ {
+  "symbol": "COALINDIA.NS",
+  "name": "Coal India",
+  "exchange": "NSE",
+  "sector": "Metals"
+ },
+ {
+  "symbol": "JINDALSTEL.NS",
+  "name": "Jindal Steel & Power",
+  "exchange": "NSE",
+  "sector": "Metals"
+ },
+ {
+  "symbol": "SAIL.NS",
+  "name": "Steel Authority of India",
+  "exchange": "NSE",
+  "sector": "Metals"
+ },
+ {
+  "symbol": "NMDC.NS",
+  "name": "NMDC",
+  "exchange": "NSE",
+  "sector": "Metals"
+ },
+ {
+  "symbol": "HINDZINC.NS",
+  "name": "Hindustan Zinc",
+  "exchange": "NSE",
+  "sector": "Metals"
+ },
+ {
+  "symbol": "ULTRACEMCO.NS",
+  "name": "UltraTech Cement",
+  "exchange": "NSE",
+  "sector": "Cement"
+ },
+ {
+  "symbol": "GRASIM.NS",
+  "name": "Grasim Industries",
+  "exchange": "NSE",
+  "sector": "Cement"
+ },
+ {
+  "symbol": "SHREECEM.NS",
+  "name": "Shree Cement",
+  "exchange": "NSE",
+  "sector": "Cement"
+ },
+ {
+  "symbol": "AMBUJACEM.NS",
+  "name": "Ambuja Cements",
+  "exchange": "NSE",
+  "sector": "Cement"
+ },
+ {
+  "symbol": "PIDILITIND.NS",
+  "name": "Pidilite Industries",
+  "exchange": "NSE",
+  "sector": "Chemicals"
+ },
+ {
+  "symbol": "UPL.NS",
+  "name": "UPL",
+  "exchange": "NSE",
+  "sector": "Chemicals"
+ },
+ {
+  "symbol": "SRF.NS",
+  "name": "SRF",
+  "exchange": "NSE",
+  "sector": "Chemicals"
+ },
+ {
+  "symbol": "PIIND.NS",
+  "name": "PI Industries",
+  "exchange": "NSE",
+  "sector": "Chemicals"
+ },
+ {
+  "symbol": "DEEPAKNTR.NS",
+  "name": "Deepak Nitrite",
+  "exchange": "NSE",
+  "sector": "Chemicals"
+ },
+ {
+  "symbol": "TATACHEM.NS",
+  "name": "Tata Chemicals",
+  "exchange": "NSE",
+  "sector": "Chemicals"
+ },
+ {
+  "symbol": "DLF.NS",
+  "name": "DLF",
+  "exchange": "NSE",
+  "sector": "Real Estate"
+ },
+ {
+  "symbol": "GODREJPROP.NS",
+  "name": "Godrej Properties",
+  "exchange": "NSE",
+  "sector": "Real Estate"
+ },
+ {
+  "symbol": "LODHA.NS",
+  "name": "Macrotech Developers (Lodha)",
+  "exchange": "NSE",
+  "sector": "Real Estate"
+ },
+ {
+  "symbol": "OBEROIRLTY.NS",
+  "name": "Oberoi Realty",
+  "exchange": "NSE",
+  "sector": "Real Estate"
+ }
+]
